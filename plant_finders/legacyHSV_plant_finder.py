@@ -117,7 +117,7 @@ def find_green_blobs(image,
     #and the two (HSV and green) to be strict
     combined = cv2.bitwise_and(hsv_mask, exg_mask)
 
-    #clean the mask?
+    #close internal holes in the mask to denoise blobs.
     k_open  = cv2.getStructuringElement(cv2.MORPH_ELLIPSE, open_kernel_size)
     k_close = cv2.getStructuringElement(cv2.MORPH_ELLIPSE, close_kernel_size)
     combined = cv2.morphologyEx(combined, cv2.MORPH_OPEN,  k_open)
