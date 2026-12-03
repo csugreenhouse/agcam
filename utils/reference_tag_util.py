@@ -7,12 +7,13 @@ import pupil_apriltags as apriltag
 from pupil_apriltags import Detector
 
 #used https://pyimagesearch.com/2020/11/02/apriltag-with-python/ for help in debugging and refactoring legacy code.
+
+detector = Detector(families="tag25h9") #moved this line due to https://github.wpilib.org/allwpilib/docs/release/java/edu/wpi/first/apriltag/AprilTagDetector.html , used ai to find potential fault
+
 def findTags(image):
     grayscale = cv2.cvtColor(image, cv2.COLOR_BGR2GRAY) #preprocessing required for apriltag detection.
     grayscale = np.ascontiguousarray(cv2.cvtColor(image, cv2.COLOR_BGR2GRAY), dtype=np.uint8) 
-
     
-    detector = Detector(families="tag25h9")
     results = detector.detect(grayscale)
     print(f"{len(results)} tags detected.")
 
