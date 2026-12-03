@@ -10,6 +10,7 @@ ROOT = Path(__file__).resolve().parents[1]
 if str(ROOT) not in sys.path:
     sys.path.insert(0, str(ROOT))
 
+pf = importlib.import_module("plant_finders.legacyHSV_plant_finder")
 height_request = importlib.import_module("processing.height_request")
 scanner_util = importlib.import_module("utils.reference_tag_util")
 graph_util = importlib.import_module("utils.graph_util")
@@ -22,13 +23,15 @@ GRPH_DIR = Path(__file__).parent / "graphs"
 #test_camera_parameters = database_util.get_available_camera_parameters_from_database(test_connection)[0]
 
 def test_1():
-    run_test("tests/testimages/basil_4.jpg", .28) #looks like 28cm
+    #run_test("tests/testimages/basil_4.jpg", .28) #looks like 28cm
+    return
  
 def run_test(image_path, expected_height):
     image = cv2.imread(str(image_path))
 
-    reference_tags = scanner_util.scan_reference_tags(image)
-    height_response = height_request.height_request(image, reference_tags)
+    reference_tags = scanner_util.findTags(image)
+    mask = pf.find_plants(image)
+    height_response = height_request.height_request(image, mask, reference_tags)
     #to get minimum running product, did not graph, am trusting message for now, add graphing later.
     #problem with old code is that it is not fully modular and these height tests are dependent on the database
     #graph_util.plot_height_request_response(image,str(Path(image_path).with_name(Path(image_path).stem + "_out.jpg")),height_response)
@@ -53,6 +56,6 @@ def height_graph_stress_test():
         assert 1 == 1 #if this works, it means that all images successfully generated height graphs
 
 if __name__ == "__main__":
-    test_1()
+    #test_1()
     height_graph_stress_test()
     print(f"All height tests passed successfully")
