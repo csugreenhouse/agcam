@@ -7,7 +7,7 @@ opencv_python==4.11.0.86
 pandas==3.1.2
 paramiko==5.1.0
 picamera2==0.3.39
-Pillow==13.0.0
+Pillow
 psycopg2_binary==2.9.13
 pupil_apriltags==1.0.4.post11
 pytest==9.2.0
