@@ -1,3 +1,5 @@
+#generate this file from the command pipreqs /home/kai/Downloads/school/agcam --ignore .venv --force
+#then update any failing versions to what github workflows says it has.
 imutils==0.5.4
 matplotlib==3.11.2
 numpy==2.4.6
@@ -11,3 +13,4 @@ pupil_apriltags==1.0.4.post11
 pytest==9.2.0
 streamlit==1.64.0
 tabulate==0.10.0
+contourpy==1.3.3
