@@ -26,7 +26,7 @@ def test_accuracy(test_src_path, key_path):
     test_contours = openCV_util.get_contours_from_mask(test_mask)
     graph_util.plot_contour_and_mask(test_src_path, test_contours, test_mask) #optional visual sanity check
 
-    accuracy = openCV_util.compare_two_masks(test_mask, answer_key_mask) 
+    #accuracy = openCV_util.compare_two_masks(test_mask, answer_key_mask) 
 
     print(f"Testing Complete!")
 

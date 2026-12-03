@@ -84,7 +84,7 @@ def find_plants(image_file_path, color_bounds=GREEN_BOUNDS):
     print(f"Seed Mask area: {cv2.countNonZero(seed_mask)}")
 
     # I am going to add a different code but i dont want to delete this line grown_mask    = region_grow(image, seed_mask, color_tolerance=color_tolerance)  #pipeline stage 4: grow regions from seed mask
-        grown_mask    = grow_hysteresis(image, seed_mask)
+    grown_mask    = grow_hysteresis(image, seed_mask)
     # grown_mask  = region_grow(image, seed_mask, color_tolerance=color_tolerance)  # old version, for comparison
     print(f"Grown Mask area: {cv2.countNonZero(grown_mask)}")
 
