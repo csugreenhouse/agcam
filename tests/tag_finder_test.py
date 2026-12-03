@@ -22,9 +22,9 @@ def test_apritag_test01():
     dst = "tests/testimages/TEST01_out.jpg"
     
     image = cv2.imread(str(src))
-    tag_info = scanner_util.scan_reference_tags(image)[0]
+    tag_info = scanner_util.findTags(image)[0]
     tag_info["data"] == 1
-    assert "corners" in tag_info, "scan_reference_tags() returned no 'corners'"
+    assert "corners" in tag_info, "findTags() returned no 'corners'"
     corners = tag_info["corners"]
     assert(type(corners)==dict)
     tl = corners["top_left"]
@@ -42,14 +42,14 @@ def test_apritag_test01():
 
     graph_util.plot_reference_tag(image,dst, tag_info)
 
-'''def test_apritag_test02():
-    src = IMG_DIR / "TEST02.jpg"
-    dst = IMG_DIR / "TEST02_out.png"
+def test_apritag_test02():
+    src = "tests/testimages/TEST02.jpg"
+    dst = "tests/testimages/TEST02_out.jpg"
     
     image = cv2.imread(str(src))
-    tag_info = scanner_util.scan_reference_tags(image, test_camera_parameters, test_connection)[0]
+    tag_info = scanner_util.findTags(image)[0]
 
-    assert "corners" in tag_info, "scan_reference_tags() returned no 'corners'"
+    assert "corners" in tag_info, "findTags() returned no 'corners'"
     corners = tag_info["corners"]
     tl = corners["top_left"]
     tr = corners["top_right"]
@@ -61,14 +61,18 @@ def test_apritag_test01():
     assert br == approx((632.7066650390628, 341.7890319824224),rel=1e-3,abs=0.5)
     assert bl == approx((554.6207275390632, 338.9519042968744),rel=1e-3,abs=0.5)
 
+    print(f"test_apritag_test02 passed successfully") 
+
+    graph_util.plot_reference_tag(image,dst, tag_info)
+
 def test_apritag_test03():
-    src = IMG_DIR /"TEST03.jpg"
-    dst = IMG_DIR / "TEST03_out.png"
+    src = "tests/testimages/TEST03.jpg"
+    dst = "tests/testimages/TEST03_out.jpg"
     
     image = cv2.imread(str(src))
-    tag_info = scanner_util.scan_reference_tags(image, test_camera_parameters, test_connection)[0]
+    tag_info = scanner_util.findTags(image)[0]
 
-    assert "corners" in tag_info, "scan_reference_tags() returned no 'corners'"
+    assert "corners" in tag_info, "findTags() returned no 'corners'"
     corners = tag_info["corners"]
     tl = corners["top_left"]
     tr = corners["top_right"]
@@ -78,19 +82,35 @@ def test_apritag_test03():
     assert tl == approx((442.08078002929653, 258.8964538574215),rel=1e-3,abs=0.5)
     assert tr == approx((497.32519531249955, 260.3209533691411),rel=1e-3,abs=0.5)
     assert br == approx((495.6865844726565, 315.3803405761721),rel=1e-3,abs=0.5)
-    assert bl == approx((440.6880798339846, 313.9172973632811), rel=1e-3,abs=0.5)'''
+    assert bl == approx((440.6880798339846, 313.9172973632811), rel=1e-3,abs=0.5)
+
+    print(f"test_apritag_test03 passed successfully") 
+    
+    graph_util.plot_reference_tag(image,dst, tag_info)
 
 def test_apritag_testNONE():
     src = "tests/testimages/TESTNONE.jpg"
+    dst = "tests/testimages/TESTNONE_out.jpg"
     image = cv2.imread(str(src))
     
-    with pytest.raises(ValueError) as excinfo:
-        tag_info = scanner_util.scan_reference_tags(image)
+    tag_info = scanner_util.findTags(image)
+    print ("image with no tags successfully scanned.")
     
-    assert "No reference tags at all have been found" in str(excinfo.value)
+    assert len(tag_info) == 0
+
+    graph_util.plot_reference_tag(image,dst, tag_info)
+
+    assert 1==1
+
+    print(f"no errors on graph for no tags")
+
     print(f"test_apritag_testNONE passed successfully")
 
+
 if __name__ == "__main__":
-    test_apritag_testNONE()
+    #test_apritag_testNONE()
     test_apritag_test01()
+    test_apritag_test02()
+    test_apritag_test03()
+    test_apritag_testNONE()
     print(f"All apriltag detection tests passed successfully")
