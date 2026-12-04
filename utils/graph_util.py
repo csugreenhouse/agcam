@@ -47,24 +47,27 @@ def add_line(ax, equation, color='yellow', linestyle='--', label=None):
 #####################################
 
 def add_tag(ax, tag, color='cyan', center_size=20):
-    try:
-        corners = tag["corners"]
-        tl = corners["top_left"]
-        tr = corners["top_right"]
-        br = corners["bottom_right"]
-        bl = corners["bottom_left"]
-    except KeyError:
-        warnings.warn("Tag corners not found, cannot plot tag.")
+    if not len(tag)==0:
+        try:
+            corners = tag["corners"]
+            tl = corners["top_left"]
+            tr = corners["top_right"]
+            br = corners["bottom_right"]
+            bl = corners["bottom_left"]
+        except KeyError:
+            warnings.warn("Tag corners not found, cannot plot tag.")
+            return
+        ax.add_patch(plt.Polygon([tl, tr, br, bl], fill=None, edgecolor=color, linewidth=2))
+        cx, cy = tag["center"]
+        ax.add_patch(plt.Circle((cx, cy), center_size, color=color, fill=True))
+        ax.text(tag["center"][0], tag["center"][1], str(tag["data"]), fontsize=8, ha='center', va='center')
+        ax.text(tl[0], tl[1], "TL", fontsize=8, ha='center', va='center')
+        ax.text(tr[0], tr[1], "TR", fontsize=8, ha='center', va='center')
+        ax.text(br[0], br[1], "BR", fontsize=8, ha='center', va='center')
+        ax.text(bl[0], bl[1], "BL", fontsize=8, ha='center', va='center')
+        #ax.plot([], [], color=color, label=f'Tag ID: {tag["data"]}')
+    else:
         return
-    ax.add_patch(plt.Polygon([tl, tr, br, bl], fill=None, edgecolor=color, linewidth=2))
-    cx, cy = tag["center"]
-    ax.add_patch(plt.Circle((cx, cy), center_size, color=color, fill=True))
-    ax.text(tag["center"][0], tag["center"][1], str(tag["data"]), fontsize=8, ha='center', va='center')
-    ax.text(tl[0], tl[1], "TL", fontsize=8, ha='center', va='center')
-    ax.text(tr[0], tr[1], "TR", fontsize=8, ha='center', va='center')
-    ax.text(br[0], br[1], "BR", fontsize=8, ha='center', va='center')
-    ax.text(bl[0], bl[1], "BL", fontsize=8, ha='center', va='center')
-    #ax.plot([], [], color=color, label=f'Tag ID: {tag["data"]}')
 
 def plot_reference_tag(image,out_path, reference_tag):
     graph_rgb = cv2.cvtColor(image, cv2.COLOR_BGR2RGB)

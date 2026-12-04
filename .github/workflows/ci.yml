@@ -29,6 +29,7 @@ jobs:
       - name: Run pytest under gdb (get backtrace on abort)
         run: |
           gdb -q \
+            -return-child-result \
             -ex "run" \
             -ex "bt" \
             -ex "quit" \

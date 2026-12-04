@@ -7,8 +7,7 @@ matplotlib>=3.9
 
 
 # AprilTag detection
-apriltag
-#pupil-apriltags>=1.0.0  # most stable, widely used wrapper
+pupil-apriltags>=1.0.0  # most stable, widely used wrapper
 
 # QR & barcode scanning
 zxing-cpp>=2.2
@@ -31,3 +30,5 @@ python-dotenv>=1.0
 
 # Optional: if you are using image transformations or need skimage filters
 scikit-image>=0.24
+
+tabulate
