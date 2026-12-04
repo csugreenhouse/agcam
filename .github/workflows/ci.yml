@@ -26,7 +26,7 @@ jobs:
       - name: Install gdb
         run: sudo apt-get update && sudo apt-get install -y gdb
 
-      - name: Run pytest under gdb (get backtrace on abort)
+      - name: Run pytest under gdb (get backtrace on abort) # Luke: added Return child to fix allways passing git tests https://stackoverflow.com/questions/52191529/using-the-return-command-in-a-gdb-script
         run: |
           gdb -q \
             -return-child-result \
