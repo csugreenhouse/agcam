@@ -196,7 +196,7 @@ def plot_height(image_path, out_path):
     color = color_pallet[0]
 
     try:
-        reference_tags = scanner_util.scan_reference_tags(image) #find tags in image
+        reference_tags = scanner_util.findTags(image) #find tags in image
         result = plant_finder.find_plants(image_path) #find plant matter
 
         tag_id = None

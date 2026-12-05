@@ -74,3 +74,35 @@ def process_files(folder_path="/mnt/image/image-inbox", bulk_delay_s=1):
     except Exception as e:
         print(e)
         print(f"\033[91mError\033[0m")
+
+def nondestructive_process(folder_path, bulk_delay_s=1):
+    try:
+        print(f"Starting nondestructive (no deletes, no archiving, no database entries) processing for folder: {folder_path}")
+        for folder in os.listdir(folder_path):
+            folder_full_path = os.path.join(folder_path, folder)
+            if os.path.isdir(folder_full_path):
+                for file_name in os.listdir(folder_full_path):
+                    if file_name.endswith(".jpg") or file_name.endswith(".png"):
+                        file_path = os.path.join(folder_full_path, file_name)
+
+                        print (f"Processing height visuals for file: {file_path}")
+                        processed_folder_path = f"{folder_full_path}/nd_processed/"
+                        Path(processed_folder_path).mkdir(parents=True, exist_ok=True)
+
+                        image_name = file_path.rsplit("/",1)[-1]
+                        out_path = processed_folder_path + image_name
+
+                        time.sleep(bulk_delay_s)
+
+                        #step 2: process & check for successful processing
+
+                        response = gu.plot_height(file_path, out_path)
+
+                        time.sleep(bulk_delay_s*2) #extra delay for graphing
+
+                        print("\033[32m" + f"Processed and saved height visuals to {out_path}" + "\033[0m")
+
+            time.sleep(bulk_delay_s)
+    except Exception as e:
+        print(e)
+        print(f"\033[91mError\033[0m")
