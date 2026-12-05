@@ -32,8 +32,8 @@ def test_accuracy(test_src_path, key_path):
 
 #if __name__ == "__main__":
 
-test_accuracy("tests/testimages/plant_detect_accuracy_test/IMG_3397.jpg", "tests/testimages/plant_detect_accuracy_test/IMG_3397_key.jpg")
+test_accuracy("test_images/plant_detect_accuracy_test/IMG_3397.jpg", "test_images/plant_detect_accuracy_test/IMG_3397_key.jpg")
 
-test_accuracy("tests/testimages/plant_detect_accuracy_test/force_50_accuracy_test.jpg", "tests/testimages/plant_detect_accuracy_test/force_key.jpg")
+test_accuracy("test_images/plant_detect_accuracy_test/force_50_accuracy_test.jpg", "test_images/plant_detect_accuracy_test/force_key.jpg")
 
-test_accuracy("tests/testimages/plant_detect_accuracy_test/force_25_accuracy_test.jpg", "tests/testimages/plant_detect_accuracy_test/force_key.jpg")
+test_accuracy("test_images/plant_detect_accuracy_test/force_25_accuracy_test.jpg", "test_images/plant_detect_accuracy_test/force_key.jpg")

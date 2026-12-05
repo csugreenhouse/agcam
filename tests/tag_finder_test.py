@@ -18,8 +18,8 @@ scanner_util = importlib.import_module("utils.reference_tag_util")
 graph_util = importlib.import_module("utils.graph_util")
 
 def test_apritag_test01():
-    src = "tests/testimages/TEST01.jpg"
-    dst = "tests/testimages/TEST01_out.jpg"
+    src = "test_images/TEST01.jpg"
+    dst = "test_images/TEST01_out.jpg"
     
     image = cv2.imread(str(src))
     tag_info = scanner_util.findTags(image)[0]
@@ -43,8 +43,8 @@ def test_apritag_test01():
     graph_util.plot_reference_tag(image,dst, tag_info)
 
 def test_apritag_test02():
-    src = "tests/testimages/TEST02.jpg"
-    dst = "tests/testimages/TEST02_out.jpg"
+    src = "test_images/TEST02.jpg"
+    dst = "test_images/TEST02_out.jpg"
     
     image = cv2.imread(str(src))
     tag_info = scanner_util.findTags(image)[0]
@@ -66,8 +66,8 @@ def test_apritag_test02():
     graph_util.plot_reference_tag(image,dst, tag_info)
 
 def test_apritag_test03():
-    src = "tests/testimages/TEST03.jpg"
-    dst = "tests/testimages/TEST03_out.jpg"
+    src = "test_images/TEST03.jpg"
+    dst = "test_images/TEST03_out.jpg"
     
     image = cv2.imread(str(src))
     tag_info = scanner_util.findTags(image)[0]
@@ -89,8 +89,8 @@ def test_apritag_test03():
     graph_util.plot_reference_tag(image,dst, tag_info)
 
 def test_apritag_testNONE():
-    src = "tests/testimages/TESTNONE.jpg"
-    dst = "tests/testimages/TESTNONE_out.jpg"
+    src = "test_images/TESTNONE.jpg"
+    dst = "test_images/TESTNONE_out.jpg"
     image = cv2.imread(str(src))
     
     tag_info = scanner_util.findTags(image)

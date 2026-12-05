@@ -23,7 +23,7 @@ GRPH_DIR = Path(__file__).parent / "graphs"
 #test_camera_parameters = database_util.get_available_camera_parameters_from_database(test_connection)[0]
 
 def test_1():
-    #run_test("tests/testimages/basil_4.jpg", .28) #looks like 28cm
+    run_test("test_images/basil_4.jpg", .28) #looks like 28cm
     return
  
 def run_test(image_path, expected_height):
@@ -32,9 +32,6 @@ def run_test(image_path, expected_height):
     reference_tags = scanner_util.findTags(image)
     mask = pf.find_plants(image)
     height_response = height_request.height_request(image, mask, reference_tags)
-    #to get minimum running product, did not graph, am trusting message for now, add graphing later.
-    #problem with old code is that it is not fully modular and these height tests are dependent on the database
-    #graph_util.plot_height_request_response(image,str(Path(image_path).with_name(Path(image_path).stem + "_out.jpg")),height_response)
     
     if expected_height is not None:
         assert height_response[0]["estimated_height"] == pytest.approx(expected_height, abs=0.5), f"Estimated height for plant 1 in image {str(image_path)} is {height_response[0]['estimated_height']} , but expected {expected_height}"
@@ -43,12 +40,12 @@ def run_test(image_path, expected_height):
 
     graph_util.plot_height(image, out_path)
 
-def height_graph_stress_test():
+def height_graph_edge_cases():
     test_images = [
-        "tests/testimages/stress_test_height_graph/0tag_0plant.jpg",
-        "tests/testimages/stress_test_height_graph/0tag_1plant.jpg",
-        "tests/testimages/stress_test_height_graph/1tag_0plant.jpg",
-        "tests/testimages/stress_test_height_graph/1tag_1plant.jpg",
+        "test_images/stress_test_height_graph/0tag_0plant.jpg",
+        "test_images/stress_test_height_graph/0tag_1plant.jpg",
+        "test_images/stress_test_height_graph/1tag_0plant.jpg",
+        "test_images/stress_test_height_graph/1tag_1plant.jpg",
     ]
     for image_path in test_images:
         out_path = str(Path(image_path).with_name(Path(image_path).stem + "_heightgraphtest_out.jpg"))
@@ -56,6 +53,6 @@ def height_graph_stress_test():
         assert 1 == 1 #if this works, it means that all images successfully generated height graphs
 
 if __name__ == "__main__":
-    #test_1()
-    height_graph_stress_test()
+    test_1()
+    #test_height_graph_edge_cases()
     print(f"All height tests passed successfully")

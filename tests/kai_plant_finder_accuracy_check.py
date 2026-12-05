@@ -32,14 +32,14 @@ def test_accuracy(test_src_path, key_path):
 
 #if __name__ == "__main__":
 
-test_accuracy("tests/testimages/plant_detect_accuracy_test/CAM4_20261118T214900Z.jpg", "tests/testimages/plant_detect_accuracy_test/CAM4_20261118T214900Z_key.jpg")
+test_accuracy("test_images/plant_detect_accuracy_test/CAM4_20261118T214900Z.jpg", "test_images/plant_detect_accuracy_test/CAM4_20261118T214900Z_key.jpg")
 
-test_accuracy("tests/testimages/plant_detect_accuracy_test/IMG_3397.jpg", "tests/testimages/plant_detect_accuracy_test/IMG_3397_key.jpg")
+test_accuracy("test_images/plant_detect_accuracy_test/IMG_3397.jpg", "test_images/plant_detect_accuracy_test/IMG_3397_key.jpg")
 
-test_accuracy("tests/testimages/plant_detect_accuracy_test/IMG_4349.jpg", "tests/testimages/plant_detect_accuracy_test/IMG_4349_key.jpg")
+test_accuracy("test_images/plant_detect_accuracy_test/IMG_4349.jpg", "test_images/plant_detect_accuracy_test/IMG_4349_key.jpg")
 
-test_accuracy("tests/testimages/plant_detect_accuracy_test/ID1234_20261016T191513Z.jpg", "tests/testimages/plant_detect_accuracy_test/ID1234_20261016T191513Z_key.jpg")
+test_accuracy("test_images/plant_detect_accuracy_test/ID1234_20261016T191513Z.jpg", "test_images/plant_detect_accuracy_test/ID1234_20261016T191513Z_key.jpg")
 
-test_accuracy("tests/testimages/plant_detect_accuracy_test/ID1234_20261016T192339Z.jpg", "tests/testimages/plant_detect_accuracy_test/ID1234_20261016T192339Z_key.jpg")
+test_accuracy("test_images/plant_detect_accuracy_test/ID1234_20261016T192339Z.jpg", "test_images/plant_detect_accuracy_test/ID1234_20261016T192339Z_key.jpg")
 
-test_accuracy("tests/testimages/plant_detect_accuracy_test/ID1234_20261016T200012Z.jpg", "tests/testimages/plant_detect_accuracy_test/ID1234_20261016T200012Z_key.jpg")
+test_accuracy("test_images/plant_detect_accuracy_test/ID1234_20261016T200012Z.jpg", "test_images/plant_detect_accuracy_test/ID1234_20261016T200012Z_key.jpg")

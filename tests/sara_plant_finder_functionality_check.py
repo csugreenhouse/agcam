@@ -43,6 +43,6 @@ def test_select_white_pixels(src_path):
     
 
 if __name__ == "__main__":
-    plant_finder_test_functionality("tests/testimages/IMG_3387.jpg")
+    plant_finder_test_functionality("test_images/IMG_3387.jpg")
 
-    plant_finder_test_functionality("tests/testimages/IMG_3398.jpg")
+    plant_finder_test_functionality("test_images/IMG_3398.jpg")

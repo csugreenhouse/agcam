@@ -43,8 +43,8 @@ def test_select_black_pixels(src_path):
     
 
 if __name__ == "__main__":
-    plant_finder_test_functionality("tests/testimages/IMG_3387.jpg")
+    plant_finder_test_functionality("test_images/IMG_3387.jpg")
 
-    plant_finder_test_functionality("tests/testimages/IMG_3398.jpg")
+    plant_finder_test_functionality("test_images/IMG_3398.jpg")
 
-    test_select_black_pixels("tests/testimages/plant_detect_accuracy_test/IMG_3397_key.jpg")
+    test_select_black_pixels("test_images/plant_detect_accuracy_test/IMG_3397_key.jpg")

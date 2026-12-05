@@ -8,7 +8,7 @@ import time
 sys.path.append("/mnt/db/agcam")
 st.title("Run Processing")
 
-processor = importlib.import_module("processing.processor")
+processor = importlib.import_module("scripts.bulk_processor.py")
 
 st.set_page_config(layout="wide")
 
@@ -17,7 +17,7 @@ with open("app/styles.css") as f:
 
 if st.button('Run Processing'):
     with st.spinner("Processing in progress."):
-        processor.make_height_visuals_for_all_imgs_in_folder("/mnt/image/image-inbox", 5)
+        processor.blk_process()
         success = st.empty()
         success.success("Processing completed.")
         time.sleep(2)
