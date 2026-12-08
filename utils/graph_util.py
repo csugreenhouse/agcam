@@ -188,8 +188,9 @@ def plot_height(image_path, out_path):
     #returns for database entries.
     return (tag_id, estimated_height, out_path)
 
-def saveOpenCVVisual(out_path, image, mask):
+def saveOpenCVVisual(out_path, image, mask, est_height):
     clipped = cv2.bitwise_and(image,image,mask = mask)
     contours, hierarchy = cv2.findContours(mask, cv2.RETR_EXTERNAL, cv2.CHAIN_APPROX_SIMPLE)
     contoursonimg = cv2.drawContours(clipped.copy(), contours, -1, (90, 255, 255), 2)
+    finalvisual = cv2.putText(contoursonimg, f"{est_height}cm", (40, 40), cv2.FONT_HERSHEY_SIMPLEX, 1, (255, 255, 255), 2)
     cv2.imwrite(out_path,contoursonimg)
