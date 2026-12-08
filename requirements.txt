@@ -32,3 +32,5 @@ python-dotenv>=1.0
 scikit-image>=0.24
 
 tabulate
+
+imutils
