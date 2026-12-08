@@ -21,7 +21,7 @@ if str(ROOT) not in sys.path:
     sys.path.insert(0, str(ROOT))
 
 # Dynamic imports matching your AgCam repo layout
-pf = importlib.import_module("plant_finders.legacyHSV_plant_finder")
+pf = importlib.import_module("plant_finders.plant_finder")
 scanner_util = importlib.import_module("utils.reference_tag_util")
 
 IMG_DIR = ROOT / "images"
