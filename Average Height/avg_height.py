@@ -155,7 +155,7 @@ def measure_plant_height(
         key_path=None, 
         tag_size_cm=7.0,
         num_sections=4,
-        save_overlays=True,
+        save_overlays=False
 ):
     image_path = Path(image_path)
     image = cv2.imread(str(image_path))
@@ -164,7 +164,7 @@ def measure_plant_height(
     cal = calibrate_from_reference_tags(image, tag_size_cm=tag_size_cm)
     print(f" [AprilTag] ID={cal['tag_id']} | Scale={cal['pixels_per_cm']:.2f} px/cm | y_ground={cal['y_ground']:.1f}px")
 
-    plant_mask = pf.find_plants(image_path, color_bounds=pf.GREEN_BOUNDS)
+    plant_mask = pf.find_plants(image_path)
 
     det_avg, det_sections = compute_section_heights(
         plant_mask, cal["y_ground"], cal["pixels_per_cm"], num_sections=num_sections
