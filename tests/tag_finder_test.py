@@ -13,7 +13,6 @@ ROOT = Path(__file__).resolve().parents[1]
 if str(ROOT) not in sys.path:
     sys.path.insert(0, str(ROOT))
 
-height_request = importlib.import_module("processing.height_request")
 scanner_util = importlib.import_module("utils.reference_tag_util")
 graph_util = importlib.import_module("utils.graph_util")
 

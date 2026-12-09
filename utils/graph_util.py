@@ -15,10 +15,11 @@ from matplotlib.lines import Line2D
 line_util = importlib.import_module("utils.line_util")
 scanner_util = importlib.import_module("utils.reference_tag_util")
 plant_finder = importlib.import_module("plant_finders.plant_finder")
-height_request = importlib.import_module("processing.height_request")
 openCV_util = importlib.import_module("utils.openCV_util")
 
 color_pallet = ['cyan', 'yellow', 'magenta', 'orange', 'pink', 'lime', 'aqua']
+
+#seek to move fully away from using matplotlib for this purpose, continue developing openCV imgs.
 
 ######################################
 # BASIC GRAPHING UTILITIES
@@ -132,7 +133,7 @@ def add_contours_to_plot(ax, contours, color='cyan'):
 # FULL GRAPHING UTILITIES
 #####################################
 
-def plot_height(image_path, out_path):
+"""def plot_height(image_path, out_path):
     #graph setup.
     image = cv2.imread(str(image_path))
     graph_rgb = cv2.cvtColor(image, cv2.COLOR_BGR2RGB)
@@ -186,11 +187,14 @@ def plot_height(image_path, out_path):
     plt.close(fig)
 
     #returns for database entries.
-    return (tag_id, estimated_height, out_path)
+    return (tag_id, estimated_height, out_path)"""
 
 def saveOpenCVVisual(out_path, image, mask, est_height):
     clipped = cv2.bitwise_and(image,image,mask = mask)
     contours, hierarchy = cv2.findContours(mask, cv2.RETR_EXTERNAL, cv2.CHAIN_APPROX_SIMPLE)
     contoursonimg = cv2.drawContours(clipped.copy(), contours, -1, (90, 255, 255), 2)
-    finalvisual = cv2.putText(contoursonimg, f"{est_height}cm", (40, 40), cv2.FONT_HERSHEY_SIMPLEX, 1, (255, 255, 255), 2)
-    cv2.imwrite(out_path,contoursonimg)
+    if est_height is not None:
+        finalvisual = cv2.putText(contoursonimg, f"{est_height}cm", (200, 200), cv2.FONT_HERSHEY_SIMPLEX, 5, (255, 255, 255), 2)
+    else:
+        finalvisual = contoursonimg
+    cv2.imwrite(out_path,finalvisual)

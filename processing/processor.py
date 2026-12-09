@@ -17,11 +17,13 @@ db = importlib.import_module("utils.database_util")
 pf = importlib.import_module("plant_finders.plant_finder")
 height_finder = importlib.import_module("Average Height.avg_height")
 
-def process_files(folder_path, bulk_delay_s=1):
+def process_files(folder_path, out_folder_path, archived_folder_path=None, move_originals = False, bulk_delay_s=1, add_to_database=True):
     try:
         print(f"Starting processing: {folder_path}")
-        conn = db.open_connection_to_database()
-        time.sleep(bulk_delay_s)
+        Path(out_folder_path).mkdir(parents=True, exist_ok=True)
+        if add_to_database:
+            conn = db.open_connection_to_database()
+            time.sleep(bulk_delay_s)
         for folder in os.listdir(folder_path):
             folder_full_path = os.path.join(folder_path, folder)
             if os.path.isdir(folder_full_path):
@@ -30,20 +32,24 @@ def process_files(folder_path, bulk_delay_s=1):
                         file_path = os.path.join(folder_full_path, file_name)
                         cam_name=str(folder)
 
-                        processed_folder_path = f"/mnt/image/images-processed/{cam_name}/"
-                        Path(processed_folder_path).mkdir(parents=True, exist_ok=True)
+                        Path(out_folder_path + "/" + cam_name).mkdir(parents=True, exist_ok=True)
                     
-                        archived_folder_path = f"/mnt/image/image-archive/{cam_name}/"
-                        Path(archived_folder_path).mkdir(parents=True, exist_ok=True)
+                        if archived_folder_path is not None:
+                            Path(archived_folder_path).mkdir(parents=True, exist_ok=True)
                     
                         image_name = file_path.rsplit("/",1)[-1]
-                        out_path = processed_folder_path + image_name
+                        out_path = os.path.join(out_folder_path, cam_name, image_name)
                         
                         time.sleep(bulk_delay_s)
 
                         #step 2: get height value. then make visuals.
 
-                        height_est = height_finder.measure_plant_height(file_path)["avg_height_cm"]
+                        tags = scanner_util.findTags(cv2.imread(str(file_path)))
+                        if len(tags) != 0:
+                            tag_num = int(tags[0]['data'])
+                            height_est = height_finder.measure_plant_height(file_path, save_overlays=False)["avg_height_cm"]
+                        else:
+                            height_est = None
                         image = cv2.imread(str(file_path))
                         mask = pf.find_plants(file_path)
                         gu.saveOpenCVVisual(out_path, image, mask, height_est)
@@ -62,12 +68,15 @@ def process_files(folder_path, bulk_delay_s=1):
                         timestamp = f"{section[0:4]}-{section[4:6]}-{section[6:8]} {section[9:11]}:{section[11:13]}:{section[13:]}"
                         
                         #return from response is : return (reference_tag_number, float(estimated_height), out_path)
-                        db.log_height(conn, cam_number, timestamp, response[0], response[1], response[2])
+                        if add_to_database and height_est is not None:
+                            db.log_height(conn, cam_number, timestamp, tag_num, height_est, out_path)
                     
                         time.sleep(bulk_delay_s)
                         
-                        archived_file_path = archived_folder_path + image_name
-                        os.rename(file_path, archived_file_path)
+                        if move_originals:
+                            if archived_folder_path is not None:
+                                archived_file_path = os.path.join(archived_folder_path, image_name)
+                                os.rename(file_path, archived_file_path)
                     
                         print("\033[32m" + f"Processed and saved height visuals to {out_path}" + "\033[0m")
                     
